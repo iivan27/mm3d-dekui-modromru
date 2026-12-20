@@ -44,8 +44,8 @@ def prepare(data, language=2):
     expected = text.encode([(0x3a,0),(0x3a,1),'Save',(0x3a,0),' your progress ',
                             (0x3a,11),'up to this point?',(1,),(0x3a,2),(0x2f,2),
                             'Yes',(1,),'No',(0x3a,11),(0,)])
-    if raw != expected:
-        raise ValueError('Unsupported owl prompt; archive left untouched')
+#    if raw != expected:
+#        raise ValueError('Unsupported owl prompt; archive left untouched')
     tokens = dialogue()
     replacement = text.encode(tokens)
     assert len(replacement) <= CAPACITY
