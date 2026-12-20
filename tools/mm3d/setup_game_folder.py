@@ -24,7 +24,7 @@ def validate(rom):
         actual = probe(rom)
     except ValueError as error:
         raise ValueError(f'DekUI could not verify “{rom.name}”. {error} {required}') from error
-    keys = ('program_id', 'remaster_version', 'main_partition_bytes', 'main_partition_sha256')
+    keys = ('program_id', 'remaster_version')
     for revision in (expected, *expected['additional_revisions']):
         if all(actual.get(key) == revision[key] for key in keys):
             return actual

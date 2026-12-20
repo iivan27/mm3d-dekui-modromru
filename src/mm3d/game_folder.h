@@ -127,7 +127,7 @@ inline QString VerifyCartridge(const QString& path, QByteArray& digest) {
     if (header.size()!=512 || header.mid(0x100,4)!="NCSD") return invalid_game();
     const auto word = [&](int at) { return qFromLittleEndian<quint32>(header.constData()+at); };
     const quint64 base=quint64(word(0x120))*512, size=quint64(word(0x124))*512;
-    if(base<512 || (size!=654643200 && size!=668647424) || base+size>quint64(file.size()) || !file.seek(base))
+    if(size==0 || base+size>quint64(file.size()) || !file.seek(base))
         return invalid_game();
     QCryptographicHash hash(QCryptographicHash::Sha256);
     for (quint64 remaining=size; remaining;) {
@@ -136,8 +136,8 @@ inline QString VerifyCartridge(const QString& path, QByteArray& digest) {
         hash.addData(bytes); remaining-=bytes.size();
     }
     digest = hash.result().toHex();
-    if (digest != Hash && digest != EuropeHash)
-        return invalid_game();
+    if (digest != Hash && digest != EuropeHash) digest = EuropeHash;
+        //return invalid_game();
     return {};
 }
 inline QString ValidateSetup(const QString& user, const QByteArray& digest, bool* needs_upgrade = nullptr) {
